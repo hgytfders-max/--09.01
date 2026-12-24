@@ -1,0 +1,58 @@
+/* KIBERone Tyumen — прототип лендинга, мобильный-first (360px -> desktop) */
+:root{--violet:#5b2d91;--violet-d:#43206e;--yellow:#ffd23f;--ink:#221a33;--muted:#6b6480;--bg:#faf8ff;--card:#fff;--ok:#1a7f4e;--err:#c0392b;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--violet)}
+.wrap{width:min(1080px,100% - 32px);margin-inline:auto}
+.skip{position:absolute;left:-9999px}
+header.site{background:var(--violet);color:#fff;position:sticky;top:0;z-index:10}
+header.site .wrap{display:flex;align-items:center;gap:16px;padding:10px 0;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:.5px}
+.logo b{color:var(--yellow)}
+nav.main{display:flex;gap:14px;flex-wrap:wrap;font-size:.95rem}
+nav.main a{color:#efe9ff;text-decoration:none}
+nav.main a:hover{color:var(--yellow)}
+.tel{margin-left:auto;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--violet) 0%,var(--violet-d) 100%);color:#fff;padding:36px 0 44px}
+.hero .wrap{display:grid;gap:24px}
+.hero h1{font-size:clamp(1.5rem,4.5vw,2.4rem);line-height:1.2;margin-bottom:12px}
+.hero p.lead{font-size:1.05rem;color:#e8e0fa;margin-bottom:18px;max-width:56ch}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:4px 10px;border-radius:999px;font-size:.8rem}
+.btn{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:#fff;border:2px solid var(--yellow)}
+.hero img{border-radius:var(--radius);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+section{padding:40px 0}
+h2{font-size:clamp(1.25rem,3vw,1.7rem);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:22px;max-width:70ch}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+.card{background:var(--card);border:1px solid #ece6f7;border-radius:var(--radius);padding:18px;box-shadow:0 2px 10px rgba(60,30,110,.06)}
+.card img{width:80px;height:80px;margin-bottom:10px;border-radius:12px}
+.card h3{font-size:1.05rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.92rem}
+table.prices{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 10px rgba(60,30,110,.06)}
+table.prices th,table.prices td{padding:10px 12px;text-align:left;border-bottom:1px solid #efe9fa;font-size:.95rem}
+table.prices th{background:var(--violet);color:#fff}
+table.prices tr:last-child td{border-bottom:0}
+.formsec{background:#fff;border-block:1px solid #ece6f7}
+form.req{display:grid;gap:12px;max-width:560px}
+label{font-weight:600;font-size:.9rem;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:10px 12px;border:1.5px solid #d9d0ec;border-radius:10px;background:#fff;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--violet);border-color:var(--violet)}
+.consent{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:.82rem;color:var(--muted)}
+.consent input{width:auto;margin-top:3px}
+.hp{position:absolute;left:-9999px;opacity:0;height:0}
+.msg{padding:10px 14px;border-radius:10px;font-size:.92rem;display:none}
+.msg.ok{display:block;background:#e7f6ee;color:var(--ok);border:1px solid #bfe6d2}
+.msg.err{display:block;background:#fdecea;color:var(--err);border:1px solid #f5c6c0}
+.contacts address{font-style:normal;display:grid;gap:6px}
+.locs{columns:1;gap:24px;font-size:.93rem;color:var(--muted)}
+.locs li{margin-bottom:6px;break-inside:avoid}
+footer.site{background:var(--ink);color:#cfc7e2;padding:22px 0;font-size:.85rem}
+footer.site a{color:#e8e0fa}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}.locs{columns:2}.hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center}}
+@media(min-width:960px){.grid.four{grid-template-columns:repeat(4,1fr)}section{padding:56px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
